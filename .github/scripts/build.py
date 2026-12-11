@@ -14,6 +14,7 @@ import sys
 import tarfile
 import tempfile
 import traceback
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -146,7 +147,12 @@ def download_source(sha, token, destination):
                 if total > MAX_SOURCE_BYTES:
                     raise ValueError("source archive exceeds limit")
                 output.write(chunk)
-    except BaseException:
+    except BaseException as error:
+        if isinstance(error, urllib.error.HTTPError):
+            try:
+                error.close()
+            except BaseException:
+                pass
         # urllib/http.client can include Authorization in exception messages.
         # Suppress both the original text and chained transport traceback.
         raise SourceFetchError("source fetch failed") from None
