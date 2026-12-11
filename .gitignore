@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+output/
+private-*/
+*.tar
+*.tar.age
+*.tar.age.partial
+*.ipa
+*.dylib
+*.xcresult/
+*.log
+*identity*.txt
+.env
+
